@@ -1,0 +1,471 @@
+/* Izgled platforme — tamna "party" tema povrh Bootstrap-a */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --zurka-pozadina: #120e1c;
+    --zurka-panel: #1c1530;
+    --zurka-panel-svetliji: #251c40;
+    --zurka-ivica: rgba(255, 255, 255, .08);
+    --zurka-roze: #e935ab;
+    --zurka-ljubicasta: #7b5cff;
+    --zurka-gradijent: linear-gradient(135deg, #e935ab 0%, #7b5cff 100%);
+    --zurka-tekst: #efeaff;
+    --zurka-tekst-bledi: #a89fc7;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    color: var(--zurka-tekst);
+    background:
+        radial-gradient(900px 500px at 85% -10%, rgba(233, 53, 171, .14), transparent),
+        radial-gradient(700px 450px at -10% 35%, rgba(123, 92, 255, .14), transparent),
+        var(--zurka-pozadina);
+    background-attachment: fixed;
+}
+
+/* Centrirani okvir cele aplikacije */
+.okvir {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ---------- Gradijent baner sa navigacijom ---------- */
+
+.vrh {
+    margin: 1.25rem 0 2rem;
+    padding: 1.4rem 1.6rem;
+    border-radius: 1.5rem;
+    background: var(--zurka-gradijent);
+    box-shadow: 0 12px 40px rgba(123, 92, 255, .35);
+}
+
+.brend {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: .3px;
+}
+
+.brend:hover {
+    color: #fff;
+}
+
+.korisnik-cip {
+    background: rgba(0, 0, 0, .25);
+    color: #fff;
+    border-radius: 50rem;
+    padding: .35rem 1rem;
+    font-weight: 600;
+}
+
+.korisnik-cip small {
+    opacity: .8;
+    font-weight: 400;
+}
+
+.cip {
+    display: inline-block;
+    padding: .45rem 1.15rem;
+    border-radius: 50rem;
+    background: rgba(0, 0, 0, .25);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .15s ease-in-out;
+}
+
+.cip:hover {
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+}
+
+.cip.aktivna {
+    background: #fff;
+    color: #6d28d9;
+}
+
+/* ---------- Paneli (umesto kartica) ---------- */
+
+.panel {
+    background-color: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+}
+
+.panel-naslov {
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--zurka-tekst-bledi);
+    margin-bottom: 1rem;
+}
+
+/* Panel za forme izmene — naglašena leva ivica */
+.panel-akcenat {
+    border-left: 4px solid var(--zurka-roze);
+}
+
+/* ---------- Traka statistike na početnoj ---------- */
+
+.statistika {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.stat {
+    flex: 1 1 140px;
+    text-align: center;
+    padding: 1.25rem .75rem;
+    text-decoration: none;
+    border-right: 1px solid var(--zurka-ivica);
+    transition: background .15s ease-in-out;
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat:hover {
+    background: rgba(123, 92, 255, .1);
+}
+
+.stat .broj {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.stat .opis {
+    color: var(--zurka-tekst-bledi);
+}
+
+/* Istaknute brojke ispod trake statistike */
+.istaknuto {
+    display: inline-block;
+    background: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 50rem;
+    padding: .4rem 1.1rem;
+    color: var(--zurka-tekst-bledi);
+}
+
+.istaknuto strong {
+    color: var(--zurka-tekst);
+}
+
+/* ---------- Kartice događaja (rezervacije) ---------- */
+
+.dogadjaj {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background-color: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1.25rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: .85rem;
+}
+
+.dogadjaj:hover {
+    border-color: rgba(123, 92, 255, .45);
+}
+
+.datum-blok {
+    width: 66px;
+    flex-shrink: 0;
+    text-align: center;
+    background: var(--zurka-gradijent);
+    border-radius: .9rem;
+    padding: .5rem 0;
+    color: #fff;
+}
+
+.datum-blok .dan {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.datum-blok .mesec {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.dogadjaj-info {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.dogadjaj-info .naziv {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.dogadjaj-info .meta {
+    color: var(--zurka-tekst-bledi);
+    font-size: .9rem;
+}
+
+.dogadjaj-akcije {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+/* ---------- Kartice prostora i tema ---------- */
+
+.plocica {
+    background-color: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.traka-gradijent {
+    height: 5px;
+    background: var(--zurka-gradijent);
+    flex-shrink: 0;
+}
+
+.plocica-telo {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.plocica .meta {
+    color: var(--zurka-tekst-bledi);
+    font-size: .9rem;
+}
+
+/* ---------- Spisak gostiju sa avatarima ---------- */
+
+.red-gosta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .9rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--zurka-ivica);
+}
+
+.red-gosta:last-child {
+    border-bottom: none;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--zurka-gradijent);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ---------- Cenovnik u stilu menija ---------- */
+
+.stavka-cenovnika {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--zurka-ivica);
+}
+
+.stavka-cenovnika:last-child {
+    border-bottom: none;
+}
+
+.stavka-cenovnika .naziv {
+    font-weight: 700;
+}
+
+.tackice {
+    flex: 1 1 40px;
+    border-bottom: 2px dotted rgba(255, 255, 255, .18);
+    transform: translateY(-4px);
+    min-width: 30px;
+}
+
+.cena-iznos {
+    font-weight: 800;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+}
+
+/* ---------- Račun (obračun cene) ---------- */
+
+.racun-red {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .15);
+}
+
+.racun-ukupno {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: .8rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.racun-ukupno .iznos {
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Dugmad ---------- */
+
+.btn-zurka {
+    background: var(--zurka-gradijent);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50rem;
+    padding-left: 1.3rem;
+    padding-right: 1.3rem;
+}
+
+.btn-zurka:hover {
+    color: #fff;
+    filter: brightness(1.15);
+}
+
+/* ---------- Offcanvas forme za unos ---------- */
+
+.offcanvas {
+    background-color: var(--zurka-panel);
+    border-left: 1px solid var(--zurka-ivica);
+}
+
+.offcanvas-header {
+    border-bottom: 1px solid var(--zurka-ivica);
+}
+
+/* ---------- Bedževi za statuse ---------- */
+
+.bedz-cekanje {
+    background-color: rgba(255, 193, 7, .15);
+    color: #ffd95e;
+    border: 1px solid rgba(255, 193, 7, .4);
+}
+
+.bedz-ok {
+    background-color: rgba(64, 220, 130, .15);
+    color: #6cf0a8;
+    border: 1px solid rgba(64, 220, 130, .4);
+}
+
+.bedz-otkaz {
+    background-color: rgba(255, 84, 110, .15);
+    color: #ff8a9c;
+    border: 1px solid rgba(255, 84, 110, .4);
+}
+
+.bedz-neutral {
+    background-color: rgba(168, 159, 199, .15);
+    color: var(--zurka-tekst-bledi);
+    border: 1px solid rgba(168, 159, 199, .4);
+}
+
+/* ---------- Strane za prijavu i registraciju (podeljen ekran) ---------- */
+
+.auth-deljeno {
+    min-height: 100vh;
+    display: flex;
+}
+
+.auth-levo {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem;
+    color: #fff;
+    background:
+        radial-gradient(600px 400px at 80% 20%, rgba(255, 255, 255, .14), transparent),
+        var(--zurka-gradijent);
+}
+
+.auth-levo .slogan {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.auth-levo .podslogan {
+    font-size: 1.05rem;
+    opacity: .85;
+    max-width: 420px;
+}
+
+.auth-desno {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.auth-forma {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-brend {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (max-width: 991.98px) {
+    .auth-levo {
+        display: none;
+    }
+}
+
+/* ---------- Podnožje ---------- */
+
+.podnozje {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    color: var(--zurka-tekst-bledi);
+}
