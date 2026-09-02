@@ -1,0 +1,247 @@
+/* Izgled platforme — tamna "party" tema povrh Bootstrap-a */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+    --zurka-pozadina: #120e1c;
+    --zurka-panel: #1c1530;
+    --zurka-panel-svetliji: #251c40;
+    --zurka-ivica: rgba(255, 255, 255, .08);
+    --zurka-roze: #e935ab;
+    --zurka-ljubicasta: #7b5cff;
+    --zurka-gradijent: linear-gradient(135deg, #e935ab 0%, #7b5cff 100%);
+    --zurka-tekst: #efeaff;
+    --zurka-tekst-bledi: #a89fc7;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--zurka-pozadina);
+    color: var(--zurka-tekst);
+}
+
+/* ---------- Bočni meni ---------- */
+
+.bocna-traka {
+    width: 240px;
+    flex-shrink: 0;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    background-color: var(--zurka-panel);
+    border-right: 1px solid var(--zurka-ivica);
+    padding: 1.5rem 1rem;
+}
+
+.brend {
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-decoration: none;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.bocna-traka .nav-link {
+    color: var(--zurka-tekst-bledi);
+    font-weight: 600;
+    border-radius: .75rem;
+    padding: .55rem .9rem;
+    margin-bottom: .3rem;
+}
+
+.bocna-traka .nav-link:hover {
+    color: #fff;
+    background-color: rgba(123, 92, 255, .15);
+}
+
+.bocna-traka .nav-link.aktivna {
+    color: #fff;
+    background: var(--zurka-gradijent);
+    box-shadow: 0 4px 14px rgba(233, 53, 171, .35);
+}
+
+/* ---------- Gornja traka i podnožje ---------- */
+
+.gornja-traka {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: rgba(28, 21, 48, .55);
+    border-bottom: 1px solid var(--zurka-ivica);
+}
+
+.naslov-strane {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.korisnik-info {
+    color: var(--zurka-tekst-bledi);
+}
+
+.podnozje {
+    text-align: center;
+    padding: 1rem;
+    color: var(--zurka-tekst-bledi);
+    border-top: 1px solid var(--zurka-ivica);
+}
+
+/* ---------- Kartice ---------- */
+
+.card {
+    background-color: var(--zurka-panel);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1rem;
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--zurka-ivica);
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--zurka-tekst-bledi);
+}
+
+/* Velike brojke na karticama statistike početne strane */
+.stat-broj {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Dugmad ---------- */
+
+.btn-zurka {
+    background: var(--zurka-gradijent);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 50rem;
+    padding-left: 1.3rem;
+    padding-right: 1.3rem;
+}
+
+.btn-zurka:hover {
+    color: #fff;
+    filter: brightness(1.15);
+}
+
+/* ---------- Tabele ---------- */
+
+.table {
+    --bs-table-bg: transparent;
+}
+
+.table thead th {
+    color: var(--zurka-tekst-bledi);
+    text-transform: uppercase;
+    font-size: .75rem;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(123, 92, 255, .08);
+}
+
+/* ---------- Bedževi za statuse ---------- */
+
+.bedz-cekanje {
+    background-color: rgba(255, 193, 7, .15);
+    color: #ffd95e;
+    border: 1px solid rgba(255, 193, 7, .4);
+}
+
+.bedz-ok {
+    background-color: rgba(64, 220, 130, .15);
+    color: #6cf0a8;
+    border: 1px solid rgba(64, 220, 130, .4);
+}
+
+.bedz-otkaz {
+    background-color: rgba(255, 84, 110, .15);
+    color: #ff8a9c;
+    border: 1px solid rgba(255, 84, 110, .4);
+}
+
+.bedz-neutral {
+    background-color: rgba(168, 159, 199, .15);
+    color: var(--zurka-tekst-bledi);
+    border: 1px solid rgba(168, 159, 199, .4);
+}
+
+/* ---------- Strane za prijavu i registraciju ---------- */
+
+.auth-pozadina {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(123, 92, 255, .35), transparent 50%),
+        radial-gradient(circle at 80% 75%, rgba(233, 53, 171, .3), transparent 55%),
+        var(--zurka-pozadina);
+}
+
+.auth-kartica {
+    background-color: rgba(28, 21, 48, .85);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--zurka-ivica);
+    border-radius: 1.25rem;
+}
+
+.auth-brend {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: var(--zurka-gradijent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ---------- Manji ekrani: meni prelazi na vrh ---------- */
+
+@media (max-width: 767.98px) {
+    .raspored {
+        flex-direction: column;
+    }
+
+    .bocna-traka {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        overflow-x: auto;
+        padding: .75rem 1rem;
+        border-right: none;
+        border-bottom: 1px solid var(--zurka-ivica);
+    }
+
+    .bocna-traka .brend {
+        margin-bottom: 0 !important;
+        white-space: nowrap;
+    }
+
+    .bocna-traka ul {
+        display: flex;
+        flex-direction: row !important;
+        gap: .25rem;
+        margin-bottom: 0;
+    }
+
+    .bocna-traka .nav-link {
+        white-space: nowrap;
+        margin-bottom: 0;
+    }
+}
